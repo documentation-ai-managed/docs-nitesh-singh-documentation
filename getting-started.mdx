@@ -1,0 +1,120 @@
+---
+title: Getting Started
+description: Step-by-step guide to set up your Jobfound.org account and start using the platform
+---
+
+## Setting Up Your Account
+
+Welcome to Jobfound.org! Getting started is quick and easy. Follow these steps to create your account and begin exploring job opportunities or posting positions.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the Jobfound.org homepage and click "Sign Up". Choose whether you're a job seeker or employer, then enter your email address and create a password.
+    
+    ```javascript
+const signupData = {
+  email: 'user@example.com',
+  password: 'securePassword123',
+  userType: 'jobSeeker'
+};
+
+fetch('/api/auth/signup', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(signupData)
+});
+```
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your email for a verification link. Click the link to confirm your account and activate full access to the platform.
+  </Step>
+  <Step title="Complete Profile" icon="edit">
+    Fill out your profile information. Job seekers should include skills, experience, and preferences. Employers should provide company details.
+  </Step>
+  <Step title="Explore Features" icon="compass">
+    Start browsing jobs or posting opportunities. Take advantage of our tutorials and help center for guidance.
+  </Step>
+</Steps>
+
+## Platform Overview
+
+Jobfound.org is designed with simplicity and efficiency in mind. Our intuitive dashboard provides easy access to all features, whether you're searching for jobs or managing hiring processes.
+
+<Tabs>
+  <Tab title="Job Seeker Dashboard" icon="user">
+    Your personalized dashboard shows recommended jobs, saved searches, and application status.
+    
+    <CodeGroup tabs="React,Python">
+      ```jsx
+function Dashboard() {
+  const [jobs, setJobs] = useState([]);
+  
+  useEffect(() => {
+    fetch('/api/jobs/recommended')
+      .then(res => res.json())
+      .then(setJobs);
+  }, []);
+  
+  return (
+    <div>
+      {jobs.map(job => (
+        <div key={job.id}>{job.title}</div>
+      ))}
+    </div>
+  );
+}
+```
+      ```python
+def get_recommended_jobs(user_id):
+    response = requests.get(f'/api/jobs/recommended?user={user_id}')
+    return response.json()
+
+jobs = get_recommended_jobs(123)
+print(jobs)
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Employer Dashboard" icon="building">
+    Access job posting tools, applicant management, and analytics from your employer dashboard.
+  </Tab>
+</Tabs>
+
+## Essential Tips for Success
+
+To make the most of Jobfound.org, keep your profile current and engage actively with the platform. Regular updates to your skills and preferences help our matching algorithm find better opportunities.
+
+<Callout kind="tip">
+  Set up job alerts for your preferred criteria to receive notifications about new opportunities matching your interests.
+</Callout>
+
+## Account Settings and Preferences
+
+Customize your experience by adjusting notification settings, privacy preferences, and search filters in your account settings.
+
+<Expandable title="Advanced Settings" default-open="false">
+  - Notification preferences
+  - Privacy controls
+  - Two-factor authentication
+  - Profile visibility options
+</Expandable>
+
+## Getting Support
+
+If you encounter any issues or need help with specific features, our support resources are available 24/7.
+
+<ExpandableGroup>
+  <Expandable title="Common Setup Issues" default-open="false">
+    ### Email verification not received?
+    Check your spam folder and ensure the email address is correct.
+    
+    ### Profile not saving?
+    Make sure all required fields are filled and try refreshing the page.
+  </Expandable>
+  <Expandable title="Contact Support" default-open="false">
+    Reach out to our support team via email at support@jobfound.org or through the in-app chat.
+  </Expandable>
+</ExpandableGroup>
+
+## Next Steps
+
+Once your account is set up, explore the platform's features. Job seekers can start applying to jobs, while employers can begin posting positions. Remember to keep your profile updated for the best experience.

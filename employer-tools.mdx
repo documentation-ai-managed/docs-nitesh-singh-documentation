@@ -1,0 +1,172 @@
+---
+title: Employer Tools
+description: Comprehensive guide for employers to effectively use Jobfound.org for hiring and recruitment
+---
+
+## Getting Started as an Employer
+
+Jobfound.org provides powerful tools to help you find and hire the best talent. This guide covers everything you need to know about posting jobs and managing your recruitment process.
+
+<Steps>
+  <Step title="Company Profile Setup" icon="building">
+    Complete your company profile with detailed information about your organization, culture, and values.
+    
+    ```javascript
+const companyData = {
+  name: 'TechCorp Inc.',
+  description: 'Leading technology solutions provider',
+  industry: 'Technology',
+  size: '500-1000 employees',
+  website: 'https://techcorp.com'
+};
+
+fetch('/api/companies', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(companyData)
+});
+```
+  </Step>
+  <Step title="Job Posting" icon="plus-circle">
+    Create detailed job descriptions with clear requirements and responsibilities.
+  </Step>
+  <Step title="Application Management" icon="clipboard-list">
+    Review and manage incoming applications efficiently.
+  </Step>
+  <Step title="Interview Scheduling" icon="calendar">
+    Coordinate interviews and communicate with candidates.
+  </Step>
+</Steps>
+
+## Creating Effective Job Postings
+
+Well-written job descriptions attract qualified candidates and improve your hiring success rate.
+
+<Tabs>
+  <Tab title="Job Details" icon="file-text">
+    Include comprehensive information about the role, responsibilities, and requirements.
+    
+    <Expandable title="Essential Elements" default-open="false">
+      - Clear job title and summary
+      - Detailed responsibilities and duties
+      - Required qualifications and skills
+      - Compensation and benefits information
+      - Application instructions
+    </Expandable>
+  </Tab>
+  <Tab title="Company Culture" icon="users">
+    Highlight what makes your company a great place to work.
+  </Tab>
+</Tabs>
+
+## Applicant Screening and Management
+
+Efficiently review and organize applications with our advanced filtering and management tools.
+
+<Columns cols={2}>
+  <Card title="Bulk Actions" icon="check-square" href="#bulk-actions">
+    Perform actions on multiple applications simultaneously.
+  </Card>
+  <Card title="Custom Filters" icon="filter" href="#custom-filters">
+    Create custom filters to find candidates with specific qualifications.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Use keywords from your job description to quickly identify the most relevant candidates.
+</Callout>
+
+## Communication Tools
+
+Maintain professional communication with candidates throughout the hiring process.
+
+<ExpandableGroup>
+  <Expandable title="Email Templates" default-open="false">
+    Use pre-built templates for common communications like interview invitations and rejection notices.
+  </Expandable>
+  <Expandable title="Interview Scheduling" default-open="false">
+    Send calendar invites and track interview confirmations directly from the platform.
+  </Expandable>
+</ExpandableGroup>
+
+## Analytics and Reporting
+
+Track your recruitment metrics and gain insights into your hiring process.
+
+<Steps>
+  <Step title="Application Analytics" icon="bar-chart">
+    Monitor application volume, sources, and conversion rates.
+  </Step>
+  <Step title="Time-to-Hire Metrics" icon="clock">
+    Track how long it takes to fill positions.
+  </Step>
+  <Step title="Candidate Quality" icon="star">
+    Assess the quality of applicants based on qualifications and fit.
+  </Step>
+</Steps>
+
+## Premium Features
+
+Unlock advanced features to enhance your recruitment capabilities.
+
+<Tabs>
+  <Tab title="Talent Pool" icon="users">
+    Access a pool of pre-qualified candidates for future opportunities.
+    
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+fetch('/api/talent-pool?skills=javascript,react')
+  .then(res => res.json())
+  .then(candidates => {
+    candidates.forEach(candidate => {
+      console.log(`${candidate.name}: ${candidate.skills.join(', ')}`);
+    });
+  });
+```
+      ```python
+import requests
+
+response = requests.get('/api/talent-pool', params={'industry': 'tech'})
+talent_pool = response.json()
+
+for candidate in talent_pool:
+    print(f"{candidate['name']} - {candidate['experience']} years")
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Advanced Search" icon="search">
+    Use boolean search operators and complex filters to find highly specific candidates.
+  </Tab>
+</Tabs>
+
+## Best Practices for Employers
+
+Follow these guidelines to optimize your hiring process and attract top talent.
+
+<Callout kind="info">
+  Respond to applications within 48 hours to maintain a positive candidate experience and improve your employer brand.
+</Callout>
+
+<Expandable title="Hiring Tips" default-open="false">
+  - Write clear, detailed job descriptions
+  - Review applications promptly
+  - Provide timely feedback to candidates
+  - Use consistent evaluation criteria
+  - Consider diversity and inclusion in your hiring
+</Expandable>
+
+## Support and Resources
+
+Access additional resources and support to enhance your recruitment efforts.
+
+<Columns cols={3}>
+  <Card title="Help Center" icon="help-circle" href="#help-center">
+    Find answers to common questions and troubleshooting guides.
+  </Card>
+  <Card title="Webinars" icon="video" href="#webinars">
+    Join live sessions on recruitment best practices.
+  </Card>
+  <Card title="Consulting" icon="user-check" href="#consulting">
+    Get personalized advice from our recruitment experts.
+  </Card>
+</Columns>

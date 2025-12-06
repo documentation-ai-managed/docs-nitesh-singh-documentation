@@ -1,0 +1,153 @@
+---
+title: Job Seeker Guide
+description: Comprehensive guide for job seekers to effectively use Jobfound.org for career advancement
+---
+
+## Optimizing Your Job Search
+
+Jobfound.org provides powerful tools to help you find the perfect career opportunity. This guide covers strategies and best practices for maximizing your success on the platform.
+
+<Columns cols={2}>
+  <Card title="Profile Optimization" icon="user" href="#profile-optimization">
+    Learn how to create a compelling profile that attracts employers.
+  </Card>
+  <Card title="Search Strategies" icon="search" href="#search-strategies">
+    Master advanced search techniques to find relevant opportunities.
+  </Card>
+</Columns>
+
+## Profile Optimization
+
+Your profile is your first impression to potential employers. Make it count by providing detailed, accurate information about your skills and experience.
+
+<Steps>
+  <Step title="Professional Photo" icon="camera">
+    Upload a clear, professional headshot that represents you well.
+  </Step>
+  <Step title="Compelling Summary" icon="file-text">
+    Write a concise summary highlighting your key strengths and career goals.
+  </Step>
+  <Step title="Skills Section" icon="star">
+    List relevant skills with proficiency levels. Include both technical and soft skills.
+  </Step>
+  <Step title="Experience Details" icon="briefcase">
+    Provide detailed descriptions of your work history, achievements, and responsibilities.
+  </Step>
+</Steps>
+
+## Advanced Search Strategies
+
+Use our advanced filters and search tools to narrow down opportunities that match your criteria and preferences.
+
+<Tabs>
+  <Tab title="Keyword Search" icon="search">
+    Use specific keywords related to your field. Combine multiple terms for better results.
+    
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+const searchParams = {
+  keywords: 'software engineer javascript react',
+  location: 'San Francisco, CA',
+  salary: { min: 80000, max: 120000 },
+  jobType: 'full-time'
+};
+
+fetch('/api/jobs/search', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(searchParams)
+});
+```
+      ```python
+import requests
+
+search_data = {
+  'keywords': 'data analyst python sql',
+  'location': 'New York, NY',
+  'experience_level': 'entry'
+}
+
+response = requests.post('/api/jobs/search', json=search_data)
+print(response.json())
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Location Filters" icon="map-pin">
+    Search by city, state, or remote work options. Set radius preferences for local opportunities.
+  </Tab>
+  <Tab title="Salary Range" icon="dollar-sign">
+    Filter jobs by salary expectations to find positions within your desired range.
+  </Tab>
+</Tabs>
+
+## Application Best Practices
+
+Submitting a strong application increases your chances of getting noticed by employers.
+
+<Callout kind="info">
+  Customize your cover letter for each application to show genuine interest in the specific role and company.
+</Callout>
+
+<Expandable title="Resume Tips" default-open="false">
+  - Keep your resume to 1-2 pages
+  - Use action verbs and quantify achievements
+  - Tailor your resume to each job description
+  - Proofread carefully for errors
+</Expandable>
+
+## Job Alerts and Saved Searches
+
+Stay informed about new opportunities by setting up job alerts and saving your favorite searches.
+
+<ExpandableGroup>
+  <Expandable title="Setting Up Alerts" default-open="false">
+    Navigate to your search results page and click "Create Alert" to receive email notifications for similar jobs.
+  </Expandable>
+  <Expandable title="Managing Saved Searches" default-open="false">
+    Access your saved searches from the dashboard to quickly rerun previous searches and check for new matches.
+  </Expandable>
+</ExpandableGroup>
+
+## Networking and Company Research
+
+Research companies and build connections to enhance your job search strategy.
+
+<Steps>
+  <Step title="Company Profiles" icon="building">
+    Review company information, culture, and recent news before applying.
+  </Step>
+  <Step title="Employee Insights" icon="users">
+    Check employee reviews and ratings to understand work environment.
+  </Step>
+  <Step title="LinkedIn Integration" icon="linkedin">
+    Connect your LinkedIn profile for enhanced networking opportunities.
+  </Step>
+</Steps>
+
+## Career Development Resources
+
+Access valuable resources to improve your skills and advance your career.
+
+<Columns cols={3}>
+  <Card title="Resume Builder" icon="file-text" href="#resume-builder">
+    Use our free resume builder tool to create professional resumes.
+  </Card>
+  <Card title="Interview Prep" icon="mic" href="#interview-prep">
+    Practice common interview questions and get feedback.
+  </Card>
+  <Card title="Skill Assessments" icon="award" href="#skill-assessments">
+    Take skill tests to validate your expertise.
+  </Card>
+</Columns>
+
+## Tracking Your Progress
+
+Monitor your application status and track your job search progress.
+
+<Callout kind="tip">
+  Keep a journal of your applications, interviews, and follow-ups to stay organized and improve your approach.
+</Callout>
+
+## Getting Help
+
+Our support team and community forums are available to assist you with any questions or challenges you encounter.

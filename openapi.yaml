@@ -1,0 +1,189 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Jobfound API
+  license:
+    name: MIT
+servers:
+  - url: https://api.jobfound.org/v1
+paths:
+  /jobs:
+    get:
+      summary: List all jobs
+      operationId: listJobs
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: An paged array of jobs
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Jobs'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a job posting
+      operationId: createJob
+      responses:
+        201:
+          description: Job created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /jobs/{jobId}:
+    get:
+      summary: Get details for a specific job
+      operationId: getJobById
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          description: The unique identifier of the job to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Detailed information about the requested job including description, requirements, and application details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Jobs'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update an existing job posting
+      operationId: updateJob
+      responses:
+        200:
+          description: Job updated successfully with new information
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /applications:
+    get:
+      summary: Retrieve all job applications for the authenticated user
+      operationId: listApplications
+      parameters:
+        - name: status
+          in: query
+          description: Filter applications by status (pending, reviewed, accepted, rejected)
+          required: false
+          schema:
+            type: string
+            enum: [pending, reviewed, accepted, rejected]
+      responses:
+        200:
+          description: A comprehensive list of job applications with detailed status and submission information
+          headers:
+            x-total-count:
+              description: Total number of applications matching the criteria
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Applications'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Submit a new job application
+      operationId: createApplication
+      responses:
+        201:
+          description: Application submitted successfully and is now under review
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Job:
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        company:
+          type: string
+        location:
+          type: string
+        salary:
+          type: number
+          format: float
+    Jobs:
+      type: array
+      items:
+        $ref: '#/components/schemas/Job'
+    Application:
+      required:
+        - id
+        - jobId
+        - applicantId
+      properties:
+        id:
+          type: string
+          format: uuid
+        jobId:
+          type: string
+          format: uuid
+        applicantId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, reviewed, accepted, rejected]
+        submittedAt:
+          type: string
+          format: date-time
+    Applications:
+      type: array
+      items:
+        $ref: '#/components/schemas/Application'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

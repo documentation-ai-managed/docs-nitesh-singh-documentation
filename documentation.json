@@ -1,0 +1,91 @@
+{
+  "name": "Jobfound.org Documentation",
+  "initialRoute": "introduction",
+  "colors": {
+    "light": {
+      "brand": "#7c7c7c",
+      "heading": "#1a1a1a",
+      "text": "#374151"
+    },
+    "dark": {
+      "brand": "#7c7c7c",
+      "heading": "#f2f2f2",
+      "text": "#c1c1c1"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "icon": "rocket",
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "introduction",
+                "icon": "star"
+              },
+              {
+                "title": "Getting Started",
+                "path": "getting-started",
+                "icon": "play"
+              }
+            ]
+          },
+          {
+            "group": "User Guides",
+            "icon": "file-text",
+            "pages": [
+              {
+                "title": "Job Seeker Guide",
+                "path": "job-seeker-guide",
+                "icon": "user"
+              },
+              {
+                "title": "Employer Tools",
+                "path": "employer-tools",
+                "icon": "settings"
+              }
+            ]
+          },
+          {
+            "group": "Developer Resources",
+            "icon": "code",
+            "pages": [
+              {
+                "title": "API Integration",
+                "path": "api-integration",
+                "icon": "terminal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "icon": "terminal",
+            "openapi": "openapi.yaml"
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "clock",
+        "pages": [
+          {
+            "title": "Release History",
+            "path": "changelog",
+            "icon": "history"
+          }
+        ]
+      }
+    ]
+  }
+}
